@@ -2,6 +2,10 @@
 
 A free, local-first alternative for Pabbly Connect-style workflows. Receive a JSON event, filter it, transform fields, save a record and forward the result to an HTTPS receiver. Build the same workflow in a browser or through an MCP client. The editor, webhook handler and MCP server share a SQLite database.
 
+## Start with the retry test
+
+Flowdesk focuses on **local webhook intake and delivery via MCP**. [FlowForge](https://github.com/akash-decoder/flowforge) focuses on visually designing a workflow and inspecting its execution. In Flowdesk's [concurrent retry test](tests/test_workflows.py), duplicate event IDs with matching payloads return the same run, store one record and queue one delivery. A queued delivery is not proof that an external system received it.
+
 ## Run the editor
 
 Use Python 3.11 or newer. From a terminal:
